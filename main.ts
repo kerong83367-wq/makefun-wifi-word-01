@@ -1,24 +1,20 @@
-// The one word for my Wi-Fi, written to /output/entry.txt.
-// Node 22, standard library only; MAKEFUN_OUTPUT_DIR stands in for /output
-// outside the grader. The output is byte-identical on every run.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Your wi-fi network, described in exactly one word.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 
-const LINE = 'moody';
+const word = "Buffering";
 
-// The competition gate for this entry: a single word, at most 20 characters.
-const LIMIT = 20;
-
-function checkEntry(line: string, limit: number): void {
-  if (line.length > limit || line.trim().split(/\s+/).length !== 1) {
-    console.error('entry must be a single word under the limit');
-    process.exit(1);
+function checkWord(candidate: string): void {
+  if (!/^[A-Za-z]+$/.test(candidate)) {
+    throw new Error("one word means letters only, no spaces or symbols");
   }
+  if (candidate.length > 20) throw new Error("one word, not a paragraph");
 }
 
-checkEntry(LINE, LIMIT);
+checkWord(word);
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE, 'utf8');
-// Deliberately no trailing newline: entry.txt holds only the one word itself, nothing extra.
+const target = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(target, { recursive: true });
+writeFileSync(resolve(target, "entry.txt"), word, "utf8");
+
+// Final note: the bars are full, the patience is empty.
